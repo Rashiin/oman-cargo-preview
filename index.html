@@ -32,91 +32,127 @@
 </header>
 
 <section class="hero" id="routes">
-  <div class="wrap">
+  <div class="hero-bg"><div class="hero-map map" data-map></div></div>
+  <div class="wrap hero-in">
     <div>
-      <span class="eyebrow">۱۰ سال ارسال بار به حوزه خلیج فارس</span>
-      <h1>از بنادر ایران<br>تا انبار ما در <em>مسقط</em></h1>
-      <p>خرده‌بار، بار کانتینری و فله به عمان، قطر و امارات. سریع، با قیمت مناسب و قابل پیگیری در هر لحظه، از هر جای ایران و عمان.</p>
-      <form class="track-box">
-        <input aria-label="کد رهگیری" placeholder="کد رهگیری بار، مثلاً SH-1405-0231">
-        <button class="btn btn-sand" type="submit">رهگیری</button>
+      <span class="eyebrow rv"><i class="live"></i>کانتینر این هفته در حال بارگیری است</span>
+      <h1 class="rv d1">بار شما،<br>از بنادر ایران تا <span class="grad">قلب عمان</span></h1>
+      <p class="rv d2">خرده‌بار، بار کانتینری و فله به عمان، قطر و امارات. سریع، با قیمت مناسب، و قابل پیگیری در هر لحظه از هر جای ایران و عمان.</p>
+      <form class="track-box rv d3">
+        <input aria-label="کد رهگیری" placeholder="کد رهگیری بار را وارد کنید">
+        <button class="btn btn-sand" type="submit">رهگیری بار</button>
       </form>
-      <div class="hint">بدون نیاز به تماس تلفنی، آخرین وضعیت بارتان را ببینید.</div>
-      <div class="stats">
-        <div><b>+۱۰</b><span>سال سابقه</span></div>
-        <div><b>۶</b><span>بندر مبدأ و مقصد</span></div>
-        <div><b>۳</b><span>کشور مقصد</span></div>
+      <div class="hint rv d3">بدون تماس تلفنی، آخرین وضعیت بارتان را ببینید.</div>
+      <div class="stats rv d4">
+        <div><b data-count="10" data-suffix="+">۰</b><span>سال سابقه</span></div>
+        <div><b data-count="6">۰</b><span>بندر مبدأ و مقصد</span></div>
+        <div><b data-count="3">۰</b><span>کشور مقصد</span></div>
         <div><b>۲–۳</b><span>هفته تا تحویل</span></div>
       </div>
     </div>
-    <div class="map">
-      <div data-map></div>
-      <div class="map-legend"><span><i></i>مسیر دریایی</span><span><i class="l"></i>زمینی عمان ← امارات</span></div>
+    <div class="floats" aria-hidden="true">
+      <div class="fc f1">
+        <div class="row"><small>کد رهگیری</small><span class="chip">در حال حمل دریایی</span></div>
+        <b class="code">SH-1405-0231</b>
+        <div class="row" style="font-size:.78rem;opacity:.7;margin-top:6px"><span>بندرعباس</span><span>صحار</span></div>
+        <div class="bar"><i></i></div>
+      </div>
+      <div class="fc f2">
+        <div class="row"><span class="chip ok">✓ تحویل شد</span><small>۲ ساعت پیش</small></div>
+        <b>انبار مسقط · ۸ کارتن</b>
+        <small style="margin-top:4px">تحویل‌گیرنده ثبت شد</small>
+      </div>
+      <div class="fc f3">
+        <div class="row"><small>کانتینر CNT-1405-07</small><span class="chip sand">در حال بارگیری</span></div>
+        <div class="row" style="margin-top:6px"><b>۱۸ مشتری · جاسک ← سویق</b><span class="avatars"><i></i><i></i><i></i></span></div>
+      </div>
     </div>
   </div>
+  <div class="scroll-cue"></div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>خرده‌بار عمان</span><span>بندرعباس</span><span>سیریک</span><span>جاسک</span><span>صحار</span><span>سویق</span><span>سلطان قابوس</span><span>کانتینر قطر</span><span>امارات</span><span>کتاب و انتشارات</span><span>کالای سوپرمارکتی</span><span>عطاری</span>
+  <span>خرده‌بار عمان</span><span>بندرعباس</span><span>سیریک</span><span>جاسک</span><span>صحار</span><span>سویق</span><span>سلطان قابوس</span><span>کانتینر قطر</span><span>امارات</span><span>کتاب و انتشارات</span><span>کالای سوپرمارکتی</span><span>عطاری</span>
+</div></div>
 
 <section class="section" id="services">
   <div class="wrap">
-    <span class="eyebrow">خدمات ما</span>
-    <h2>هر باری که به عمان، قطر و امارات می‌رود</h2>
-    <p class="lead">از یک کارتن خوراکی تا یک کانتینر کامل کتاب؛ بار شما را از انبار ایران تحویل می‌گیریم و در مقصد تحویل می‌دهیم.</p>
-    <div class="grid-s">
-      <div class="card feature">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow rv">خدمات ما</span>
+        <h2 class="rv d1">هر باری که به عمان، قطر<br>و امارات می‌رود</h2>
+      </div>
+      <p class="lead rv d2">از یک کارتن خوراکی تا یک کانتینر کامل کتاب. بار را در ایران تحویل می‌گیریم و در مقصد تحویل می‌دهیم.</p>
+    </div>
+    <div class="bento">
+      <div class="card big rv">
+        <div class="stack"><div class="box b1" data-t="SHAHEDI"></div><div class="box b2" data-t="OMAN"></div><div class="box b3" data-t="SOHAR"></div><div class="box b4" data-t="JASK"></div></div>
+        <span class="arrow">↖</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg></div>
         <h3>خرده‌بار به عمان</h3>
         <p>بار ۱۰ تا ۲۰ مشتری در یک کانتینر؛ مناسب فروشگاه‌ها و تجار کوچک. بار را تحویل انبار بدهید، بقیه با ما.</p>
-        <span class="tag">محاسبه آنلاین قیمت</span>
+        <span class="tag">قیمت آنلاین در چند ثانیه</span>
       </div>
-      <div class="card">
+      <div class="card rv d1">
+        <span class="arrow">↖</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="11" rx="1"/><path d="M6 7v11M10 7v11M14 7v11M18 7v11"/></svg></div>
         <h3>کانتینری و فله</h3>
         <p>بارهای عمده به عمان و قطر با کانتینر اختصاصی.</p>
       </div>
-      <div class="card">
+      <div class="card sand rv d2">
+        <span class="arrow">↖</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h16l-1 11H5L4 9z"/><path d="M8 9a4 4 0 0 1 8 0"/></svg></div>
         <h3>کالای سوپرمارکتی</h3>
-        <p>خوراکی‌های کارخانه‌ای با پیگیری مجوزهای دو طرف.</p>
+        <p>۱۰ سال تخصص در خوراکی‌های کارخانه‌ای، با پیگیری مجوزهای دو طرف.</p>
       </div>
-      <div class="card">
+      <div class="card rv d1">
+        <span class="arrow">↖</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v14h-7"/></svg></div>
         <h3>کتاب و انتشارات</h3>
-        <p>همراه همیشگی ناشران برای ارسال کتاب به عمان.</p>
+        <p>همراه همیشگی ناشران برای ارسال کتاب.</p>
       </div>
-      <div class="card">
+      <div class="card rv d2">
+        <span class="arrow">↖</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2c3 4 3 6 0 10-3-4-3-6 0-10z"/><path d="M5 14c4 0 6 2 7 8M19 14c-4 0-6 2-7 8"/></svg></div>
         <h3>عطاری و گیاهی</h3>
-        <p>آویشن، دمنوش و محصولات عطاری با بسته‌بندی مناسب.</p>
+        <p>آویشن، دمنوش و محصولات عطاری.</p>
       </div>
-      <div class="card">
+      <div class="card wide rv d1">
+        <span class="arrow">↖</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
         <h3>قطر و امارات</h3>
-        <p>ارسال به دوحه و دبی، و ارسال زمینی از عمان به امارات.</p>
+        <p>ارسال به دوحه و دبی، و ارسال زمینی از عمان به امارات. قیمت روز را کارشناس ما در واتساپ اعلام می‌کند.</p>
         <span class="tag">استعلام از کارشناس</span>
       </div>
-      <div class="card">
+      <div class="card wide rv d2">
+        <span class="arrow">↖</span>
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></div>
-        <h3>واردات</h3>
-        <p>واردات از عمان با ثبت سفارش و رفع تعهد ارزی.</p>
+        <h3>واردات از عمان</h3>
+        <p>واردات کالا با ثبت سفارش و رفع تعهد ارزی، از مسقط تا انبار شما در ایران.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section journey">
+<section class="section dark" id="journey">
   <div class="wrap">
-    <span class="eyebrow">مسیر بار شما</span>
-    <h2>از تحویل در انبار تا تحویل در مسقط</h2>
-    <p class="lead">هر کدام از این مراحل در سامانه رهگیری با تاریخ ثبت می‌شود و مشتری همان لحظه آن را می‌بیند.</p>
-    <div class="steps">
-      <div class="step"><div class="n">۱</div><b>ثبت و قیمت</b><span>اطلاعات بار و گیرنده</span></div>
-      <div class="step"><div class="n">۲</div><b>تحویل انبار</b><span>انبار ایران</span></div>
-      <div class="step"><div class="n">۳</div><b>بارگیری و پلمپ</b><span>ثبت در لیست بارگیری</span></div>
-      <div class="step"><div class="n">۴</div><b>بندر مبدأ</b><span>بندرعباس، سیریک، جاسک</span></div>
-      <div class="step"><div class="n">۵</div><b>حمل دریایی</b><span>لندینگ‌کرافت</span></div>
-      <div class="step"><div class="n">۶</div><b>بندر مقصد</b><span>صحار، سویق، سلطان قابوس</span></div>
-      <div class="step"><div class="n">۷</div><b>ترخیص</b><span>تفتیش و گمرک</span></div>
-      <div class="step"><div class="n">۸</div><b>تحویل در مسقط</b><span>انبار ما در عمان</span></div>
+    <span class="eyebrow rv">مسیر بار شما</span>
+    <h2 class="rv d1">از انبار ایران تا <span class="grad">انبار ما در مسقط</span></h2>
+    <p class="lead rv d2">هر مرحله با تاریخ در سامانه ثبت می‌شود و مشتری همان لحظه آن را می‌بیند.</p>
+    <div class="journey-track">
+      <div class="journey-line"><i></i></div>
+      <div class="journey-ship"><svg viewBox="0 0 24 24" fill="none" stroke="#041A33" stroke-width="2"><path d="M3 14h18l-3 6H6z"/><path d="M7 14V9h10v5M10 9V6h4v3"/></svg></div>
+      <div class="steps">
+        <div class="step"><div class="n">۱</div><b>ثبت و قیمت</b><span>اطلاعات بار و گیرنده</span></div>
+        <div class="step"><div class="n">۲</div><b>تحویل انبار</b><span>دریافت کد رهگیری</span></div>
+        <div class="step"><div class="n">۳</div><b>بارگیری و پلمپ</b><span>ورود به لیست بارگیری</span></div>
+        <div class="step"><div class="n">۴</div><b>بندر مبدأ</b><span>بندرعباس، سیریک، جاسک</span></div>
+        <div class="step"><div class="n">۵</div><b>حمل دریایی</b><span>لندینگ‌کرافت</span></div>
+        <div class="step"><div class="n">۶</div><b>بندر مقصد</b><span>صحار، سویق، سلطان قابوس</span></div>
+        <div class="step"><div class="n">۷</div><b>ترخیص</b><span>تفتیش و گمرک</span></div>
+        <div class="step"><div class="n">۸</div><b>تحویل در مسقط</b><span>پیام واتساپ به گیرنده</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -124,22 +160,22 @@
 <section class="section" id="calc-sec">
   <div class="wrap calc">
     <div class="calc-side">
-      <span class="eyebrow">محاسبه خودکار</span>
-      <h2>هزینه ارسال بارتان را همین حالا ببینید</h2>
-      <p class="lead">برای خرده‌بار عمان قیمت تقریبی در چند ثانیه نمایش داده می‌شود. برای قطر و امارات، کارشناس ما در واتساپ قیمت روز را اعلام می‌کند.</p>
+      <span class="eyebrow rv">محاسبه خودکار</span>
+      <h2 class="rv d1">هزینه ارسال بارتان را<br>همین حالا ببینید</h2>
+      <p class="lead rv d2">برای خرده‌بار عمان، قیمت تقریبی در چند ثانیه نمایش داده می‌شود. برای قطر و امارات، کارشناس ما در واتساپ قیمت روز را اعلام می‌کند.</p>
       <ul>
-        <li><i>۱</i><div><b>نام و شماره را وارد کنید</b><br><span class="lead">تا در صورت نیاز با شما تماس بگیریم.</span></div></li>
-        <li><i>۲</i><div><b>نوع، وزن و حجم بار</b><br><span class="lead">نیازی به انتخاب بندر نیست.</span></div></li>
-        <li><i>۳</i><div><b>قیمت تقریبی و ثبت درخواست</b><br><span class="lead">یا گفتگو مستقیم در واتساپ.</span></div></li>
+        <li class="rv d2"><i>۱</i><div><b>نام و شماره را وارد کنید</b><br><span class="lead">تا در صورت نیاز با شما تماس بگیریم.</span></div></li>
+        <li class="rv d3"><i>۲</i><div><b>نوع، وزن و حجم بار</b><br><span class="lead">نیازی به انتخاب بندر نیست.</span></div></li>
+        <li class="rv d4"><i>۳</i><div><b>قیمت تقریبی و ثبت درخواست</b><br><span class="lead">یا گفتگو مستقیم در واتساپ.</span></div></li>
       </ul>
     </div>
-    <form class="calc-card" id="calc">
+    <form class="calc-card glow rv d1" id="calc">
       <div class="row2">
         <div class="field"><label for="c-name">نام و نام خانوادگی</label><input id="c-name" autocomplete="name"></div>
         <div class="field"><label for="c-phone">شماره تماس (ایران یا عمان)</label><input id="c-phone" inputmode="tel" dir="ltr" placeholder="+98 / +968"></div>
       </div>
       <div class="locked is-locked">
-        <p class="unlock-hint">بعد از وارد کردن نام و شماره، فرم باز می‌شود.</p>
+        <p class="unlock-hint">🔒 بعد از وارد کردن نام و شماره، فرم باز می‌شود.</p>
         <div class="calc-fields">
           <div class="dest">
             <input type="radio" name="dest" id="d-om" value="om" checked><label for="d-om">عمان</label>
@@ -157,17 +193,17 @@
               <div class="field"><label for="c-cbm">حجم (متر مکعب)</label><input id="c-cbm" inputmode="decimal" placeholder="۰٫۸"></div>
             </div>
             <div class="field"><label for="c-val">ارزش تقریبی کالا (تومان)</label><input id="c-val" inputmode="numeric"></div>
-            <button class="btn btn-navy" style="width:100%;justify-content:center">محاسبه هزینه</button>
+            <button class="btn btn-navy" style="width:100%">محاسبه هزینه</button>
             <div class="result">
               <small>هزینه تقریبی ارسال تا مسقط</small>
               <div class="price">—</div>
               <small>قیمت نهایی پس از تحویل بار به انبار و بررسی کارشناس اعلام می‌شود.</small>
-              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><a class="btn btn-sand" href="#contact">ثبت درخواست ارسال</a><a class="btn btn-wa" href="#contact">گفتگو در واتساپ</a></div>
+              <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><a class="btn btn-sand" href="#contact">ثبت درخواست ارسال</a><a class="btn btn-wa" href="#contact">گفتگو در واتساپ</a></div>
             </div>
           </div>
           <div class="wa-only" style="display:none">
             <p class="lead" style="margin-bottom:14px">قیمت ارسال به قطر و امارات به‌صورت روز توسط کارشناس اعلام می‌شود.</p>
-            <a class="btn btn-wa" href="#contact" style="width:100%;justify-content:center">استعلام قیمت در واتساپ</a>
+            <a class="btn btn-wa" href="#contact" style="width:100%">استعلام قیمت در واتساپ</a>
           </div>
         </div>
       </div>
@@ -177,33 +213,35 @@
 
 <section class="section" style="padding-top:0">
   <div class="wrap">
-    <span class="eyebrow">چرا ما</span>
-    <h2>سرعت عمل و قیمت مناسب، با انبار خودمان در مسقط</h2>
+    <span class="eyebrow rv">چرا ما</span>
+    <h2 class="rv d1">سرعت عمل و قیمت مناسب،<br>با انبار خودمان در مسقط</h2>
     <div class="why">
-      <div class="card"><b>۱۰</b><h3>سال تجربه</h3><p>ارسال کالای سوپرمارکتی به عمان</p></div>
-      <div class="card"><b>۲۴/۷</b><h3>رهگیری آنلاین</h3><p>وضعیت بار بدون تماس تلفنی</p></div>
-      <div class="card"><b>۲</b><h3>دفتر</h3><p>ایران و انبار مسقط عمان</p></div>
-      <div class="card"><b>۳</b><h3>زبان</h3><p>فارسی، انگلیسی و عربی</p></div>
+      <div class="card rv"><b data-count="10">۰</b><h3>سال تجربه</h3><p>ارسال کالای سوپرمارکتی به عمان</p></div>
+      <div class="card rv d1"><b>۲۴/۷</b><h3>رهگیری آنلاین</h3><p>وضعیت بار بدون تماس تلفنی</p></div>
+      <div class="card rv d2"><b data-count="2">۰</b><h3>دفتر</h3><p>ایران و انبار مسقط عمان</p></div>
+      <div class="card rv d3"><b data-count="3">۰</b><h3>زبان</h3><p>فارسی، انگلیسی و عربی</p></div>
     </div>
   </div>
 </section>
 
 <section class="section" id="articles" style="padding-top:0">
   <div class="wrap">
-    <span class="eyebrow">مقالات و راهنما</span>
-    <h2>قبل از ارسال بار به عمان بخوانید</h2>
+    <div class="head-row">
+      <div><span class="eyebrow rv">مقالات و راهنما</span><h2 class="rv d1">قبل از ارسال بار به عمان بخوانید</h2></div>
+      <a class="btn btn-navy rv d2" href="#">همه مقالات</a>
+    </div>
     <div class="arts">
-      <a class="art" href="route.html"><div class="cover"><span>مسیرها</span></div><div class="b"><h3>ارسال بار از بندرعباس به صحار؛ زمان، هزینه و مراحل</h3><p>هر آنچه درباره این مسیر پرتردد باید بدانید.</p></div></a>
-      <a class="art" href="#"><div class="cover" style="background:linear-gradient(135deg,#b97918,#06223F)"><span>مجوزها</span></div><div class="b"><h3>مجوزهای لازم برای صادرات مواد غذایی به عمان</h3><p>مدارک سمت ایران و عمان برای خوراکی‌های کارخانه‌ای.</p></div></a>
-      <a class="art" href="#"><div class="cover" style="background:linear-gradient(135deg,#13629A,#0E1C2B)"><span>راهنما</span></div><div class="b"><h3>خرده‌بار یا کانتینر اختصاصی؛ کدام برای شما بهتر است؟</h3><p>مقایسه هزینه و زمان برای حجم‌های مختلف.</p></div></a>
+      <a class="art rv" href="route.html"><div class="cover"><span>مسیرها</span></div><div class="b"><h3>ارسال بار از بندرعباس به صحار؛ زمان، هزینه و مراحل</h3><p>هر آنچه درباره این مسیر پرتردد باید بدانید.</p></div></a>
+      <a class="art rv d1" href="#"><div class="cover" style="background:linear-gradient(135deg,#F2A93B,#9a4e0c)"><span>مجوزها</span></div><div class="b"><h3>مجوزهای لازم برای صادرات مواد غذایی به عمان</h3><p>مدارک سمت ایران و عمان برای خوراکی‌های کارخانه‌ای.</p></div></a>
+      <a class="art rv d2" href="#"><div class="cover" style="background:linear-gradient(135deg,#4FC3F7,#041A33)"><span>راهنما</span></div><div class="b"><h3>خرده‌بار یا کانتینر اختصاصی؛ کدام برای شما بهتر است؟</h3><p>مقایسه هزینه و زمان برای حجم‌های مختلف.</p></div></a>
     </div>
   </div>
 </section>
 
 <div class="wrap" id="contact">
-  <div class="cta">
+  <div class="cta rv">
     <div><h2>آماده ارسال بار هستید؟</h2><p>با کارشناسان ما در واتساپ صحبت کنید یا قیمت را آنلاین محاسبه کنید.</p></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-navy" href="#calc-sec">محاسبه هزینه</a><a class="btn btn-wa" href="#">واتساپ</a></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-sand" href="#calc-sec">محاسبه هزینه</a><a class="btn btn-ghost" href="#">واتساپ</a></div>
   </div>
 </div>
 
