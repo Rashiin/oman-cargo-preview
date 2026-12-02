@@ -23,38 +23,31 @@
     })
   );
 
-  // calculator
-  const calc = document.getElementById("calc");
-  if (calc) {
-    const name = calc.querySelector("#c-name"), phone = calc.querySelector("#c-phone");
-    const box = calc.querySelector(".locked"), res = calc.querySelector(".result");
-    const omanOnly = calc.querySelectorAll(".oman-only"), waBox = calc.querySelector(".wa-only");
-    const check = () => {
-      const ok = name.value.trim().length > 2 && toEn(phone.value).replace(/\D/g, "").length >= 8;
-      box.classList.toggle("is-locked", !ok);
-    };
-    name.addEventListener("input", check); phone.addEventListener("input", check);
-    const dest = () => calc.querySelector('input[name="dest"]:checked').value;
-    calc.querySelectorAll('input[name="dest"]').forEach((r) =>
-      r.addEventListener("change", () => {
-        const om = dest() === "om";
-        omanOnly.forEach((el) => (el.style.display = om ? "" : "none"));
-        waBox.style.display = om ? "none" : "";
-        res.classList.remove("show");
-      })
-    );
-    calc.addEventListener("submit", (e) => {
+  // price inquiry: no formula, the request goes to the admin panel and an expert calls back
+  const inq = document.getElementById("inquiry-form");
+  if (inq) {
+    inq.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (box.classList.contains("is-locked")) { name.focus(); return; }
-      const kg = parseFloat(toEn(calc.querySelector("#c-kg").value)) || 0;
-      const cbm = parseFloat(toEn(calc.querySelector("#c-cbm").value)) || 0;
-      const food = calc.querySelector("#c-kind").value === "food";
-      // placeholder formula until the client sends real tariffs
-      const base = Math.max(kg * (food ? 95000 : 85000), cbm * 16000000, 1500000);
-      const lo = Math.round(base / 100000) * 100000, hi = Math.round((base * 1.15) / 100000) * 100000;
-      res.querySelector(".price").textContent = `${fa(lo.toLocaleString("en"))} تا ${fa(hi.toLocaleString("en"))} تومان`;
-      res.classList.add("show");
+      const dest = inq.querySelector('input[name="dest"]:checked').value;
+      const msg = inq.querySelector(".ok-msg");
+      msg.textContent = `درخواست استعلام شما ثبت شد. کارشناس ارسال به ${dest} به‌زودی با شما تماس خواهد گرفت.`;
+      msg.classList.add("show");
     });
+  }
+
+  // country cards highlight their destination on the Gulf map
+  const gmap = document.getElementById("gulf-map");
+  if (gmap) {
+    const cards = document.querySelectorAll(".ccard");
+    const set = (c) => {
+      gmap.querySelectorAll("[data-c]").forEach((el) => el.classList.toggle("on", el.dataset.c === c));
+      cards.forEach((k) => k.classList.toggle("on", k.dataset.c === c));
+    };
+    cards.forEach((k) => k.addEventListener("pointerenter", () => set(k.dataset.c)));
+    let i = 0; const order = ["om", "ae", "qa", "sa"];
+    set("om");
+    const auto = setInterval(() => set(order[++i % 4]), 2600);
+    cards.forEach((k) => k.addEventListener("pointerenter", () => clearInterval(auto), { once: true }));
   }
 
   // header background on scroll

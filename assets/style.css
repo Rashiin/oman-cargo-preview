@@ -323,3 +323,89 @@ details p{margin-top:8px;color:var(--muted)}
   .scroll-cue{display:none}
   .t-card,.calc-card{padding:22px}
 }
+
+/* ===== v3: client feedback ===== */
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.6rem)}
+.map .route.main{stroke:var(--sand-2);stroke-width:3}
+.map .port.city circle.dot{fill:var(--sand-2)}
+.map text.port-l{fill:var(--cyan)}
+.map .route.land-route{stroke-dasharray:3 7}
+.hero-map{width:min(48vw,760px);left:0}
+
+/* departures ticker */
+.ticker{background:var(--navy-deep);color:#fff;display:flex;align-items:stretch;overflow:hidden;border-block:1px solid var(--glass-line)}
+.ticker .lbl{flex:none;background:var(--sand);color:var(--navy-deep);font-weight:900;padding:14px 22px;display:flex;align-items:center;gap:8px;z-index:1;font-size:.92rem}
+.ticker .rail{overflow:hidden;flex:1;display:flex;align-items:center}
+.ticker .track{display:flex;gap:48px;width:max-content;animation:mq 45s linear infinite;padding-inline:24px}
+.ticker .dep{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:.92rem}
+.ticker .dep b{color:var(--sand-2)}
+.ticker .dep small{opacity:.6}
+.ticker .dep i{font-style:normal;font-size:.72rem;font-weight:800;padding:2px 10px;border-radius:999px;background:rgba(79,195,247,.15);color:var(--cyan)}
+
+/* countries */
+.countries{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px;align-items:stretch}
+.gulf-panel{position:relative;background:var(--abyss);border-radius:28px;overflow:hidden;padding:18px;min-height:460px;display:flex;align-items:center}
+.gulf-panel::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at 30% 20%,rgba(26,117,184,.4),transparent 60%)}
+.gulf-panel .map{position:relative;width:100%}
+.gulf-panel .cap{position:absolute;top:22px;right:24px;color:#fff;z-index:1}
+.gulf-panel .cap b{display:block;font-size:1.1rem}.gulf-panel .cap small{opacity:.6}
+.map .dest-line{opacity:0;transition:opacity .4s}
+.map .dest-line.on{opacity:1}
+.map .dest-pin circle.dot{transition:r .3s,fill .3s}
+.map .dest-pin.on circle.dot{fill:var(--sand-2);r:10}
+.map .dest-pin text{transition:font-size .3s}
+.map .dest-pin.on text{fill:var(--sand-2);font-size:19px}
+.map .port.origin circle.dot{fill:var(--cyan)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ccard{display:flex;flex-direction:column;min-height:220px}
+.ccard .flag{width:54px;height:36px;border-radius:6px;overflow:hidden;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);margin-bottom:18px;transition:transform .35s}
+.ccard:hover .flag{transform:rotate(-6deg) scale(1.08)}
+.ccard .flag svg{width:100%;height:100%}
+.ccard p{flex:1}
+.ccard .more{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:.82rem;font-weight:800;color:var(--sea)}
+.ccard .more span.ar{width:36px;height:36px;border-radius:50%;background:var(--foam);display:grid;place-items:center;transition:.3s;color:var(--navy-deep)}
+.ccard:hover .more span.ar,.ccard.on .more span.ar{background:var(--navy-deep);color:#fff;transform:translateX(-4px)}
+.ccard.on{border-color:var(--sand);box-shadow:var(--shadow)}
+
+/* about + coop */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.about .vals{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about .vals .card{padding:24px}
+.about .vals b{display:block;font-size:2.3rem;line-height:1.1;font-weight:900;color:var(--sea);margin-bottom:6px}
+.about .vals .card:nth-child(2) b,.about .vals .card:nth-child(3) b{color:var(--sand)}
+.about p.body{color:#3b4b5c;margin-top:8px;text-align:justify}
+.coop{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.coop .card h3{margin-top:4px}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+.draft{display:inline-block;font-size:.7rem;font-weight:800;color:#b45309;background:#fef3c7;border:1px dashed #f59e0b;border-radius:6px;padding:1px 8px;vertical-align:middle;margin-inline-start:8px}
+.ok-msg{display:none;margin-top:14px;background:#E6F6EF;color:#126b4b;border-radius:16px;padding:16px;font-weight:600}
+.ok-msg.show{display:block;animation:pop .4s}
+.field textarea{font:inherit;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--foam);outline:0;min-height:84px;resize:vertical}
+.dest.four{grid-template-columns:repeat(4,1fr)}
+.expert{display:flex;gap:16px;align-items:center;background:var(--abyss);color:#fff;border-radius:24px;padding:22px}
+.expert .av{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--sea),var(--cyan));flex:none;display:grid;place-items:center;font-weight:900;font-size:1.3rem}
+.country-flag{width:72px;height:48px;border-radius:8px;overflow:hidden;box-shadow:0 10px 24px -8px rgba(0,0,0,.6);margin-bottom:6px}
+@media (max-width:1020px){
+  .countries,.about,.faq{grid-template-columns:1fr}
+  .coop{grid-template-columns:1fr 1fr}
+  .hero-map{width:110vw;left:-20%}
+}
+@media (max-width:760px){
+  .cgrid,.coop,.about .vals{grid-template-columns:1fr 1fr}
+  .ccard{min-height:0}
+  .ccard p{display:none}
+  .dest.four{grid-template-columns:1fr 1fr}
+  .ticker .lbl span{display:none}
+  .gulf-panel{min-height:0}
+}
+/* v3 hero: keep Jask and the sea routes clear of the floating cards */
+.hero-map svg{-webkit-mask-image:radial-gradient(ellipse 75% 75% at 55% 55%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 75% 75% at 55% 55%,#000 55%,transparent 100%)}
+.map .land{fill:rgba(79,195,247,.08);stroke:rgba(79,195,247,.4)}
+.map .land.ir{fill:rgba(79,195,247,.14)}
+@media (min-width:1021px){
+  .floats{height:560px}
+  .fc.f1{top:0;right:auto;left:0}
+  .fc.f2{top:auto;bottom:40px;left:0}
+  .fc.f3{top:150px;bottom:auto;right:auto;left:30px;display:none}
+}
+@media (min-width:1021px){.fc.f1{top:-70px}}

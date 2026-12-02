@@ -1,61 +1,82 @@
-// Stylized Persian Gulf / Gulf of Oman map. x = (lon-51)*100, y = (28-lat)*100
+// Stylized map of Iran and the Persian Gulf. Projection: x = (lon-44)*50, y = (39.5-lat)*50
 (function () {
-  const ports = {
-    ba:     { x: 527, y: 82,  fa: "بندرعباس", side: "ir" },
-    sirik:  { x: 610, y: 148, fa: "سیریک",   side: "ir" },
-    jask:   { x: 677, y: 236, fa: "جاسک",    side: "ir" },
-    sohar:  { x: 573, y: 364, fa: "صحار",    side: "om" },
-    suwaiq: { x: 644, y: 415, fa: "سویق",    side: "om" },
-    muscat: { x: 757, y: 438, fa: "سلطان قابوس (مسقط)", side: "om" },
-    dubai:  { x: 430, y: 273, fa: "دبی",     side: "ae" },
-    doha:   { x: 52,  y: 270, fa: "دوحه",    side: "qa" },
+  const P = (lon, lat) => [Math.round((lon - 44) * 50), Math.round((39.5 - lat) * 50)];
+  const poly = (pts) => "M" + pts.map((p) => P(p[0], p[1]).join(",")).join(" L") + " Z";
+
+  const IRAN = [[44,39.4],[46.5,38.9],[48,38.4],[48.9,38.4],[48.9,37.6],[49.5,37.5],[51,36.8],[53.9,36.9],[54.7,37.4],[56.2,37.9],[57.4,37.9],[59.3,37.5],[60.4,36.6],[61.2,36.6],[61,35.6],[60.7,34.3],[60.9,33.5],[60.6,33],[60.9,32],[61.7,31.4],[61.8,30.8],[61,29.8],[60.9,29],[61.6,28],[62,27.3],[62,26],[61.6,25.2],[60.5,25.3],[59.4,25.4],[58.5,25.6],[57.8,25.7],[57.3,26.4],[57.1,26.6],[56.3,27.2],[55.5,26.7],[54.5,26.5],[53.5,26.8],[52.5,27.4],[51.5,27.9],[50.8,28.9],[50.3,29.9],[49.5,30],[48.9,30.4],[48,30],[47.7,31],[47.4,32.4],[46.1,33],[45.4,33.9],[45.6,34.6],[46,35.1],[45.4,35.9],[44.8,37.2],[44.2,37.9],[44.4,38.3]];
+  const ARABIA = [[48,30],[48,29.3],[48.6,28],[49.6,26.9],[50.2,26.2],[50.8,25.6],[50.8,24.8],[51.3,26.1],[51.6,25.3],[51.6,24.6],[52.6,24.2],[54.4,24.4],[55.3,25.3],[56,25.9],[56.3,26.4],[56.4,25.6],[56.3,25],[56.7,24.4],[57.4,23.9],[58.6,23.6],[59.8,22.5],[60,22],[44,22],[44,39.4],[44.4,38.3],[44.2,37.9],[44.8,37.2],[45.4,35.9],[46,35.1],[45.6,34.6],[45.4,33.9],[46.1,33],[47.4,32.4],[47.7,31]];
+
+  const pts = {
+    tehran: { ll: [51.39, 35.69], fa: "تهران" },
+    mashhad: { ll: [59.6, 36.3], fa: "مشهد" },
+    tabriz: { ll: [46.29, 38.08], fa: "تبریز" },
+    isfahan: { ll: [51.67, 32.65], fa: "اصفهان" },
+    shiraz: { ll: [52.53, 29.59], fa: "شیراز" },
+    jask: { ll: [57.77, 25.64], fa: "بندر جاسک", port: 1 },
+    suwaiq: { ll: [57.44, 23.85], fa: "بندر سویق", port: 1 },
+    sq: { ll: [58.57, 23.62], fa: "بندر سلطان قابوس", port: 1 },
+    muscat: { ll: [58.4, 23.59], fa: "مسقط" },
+    dubai: { ll: [55.3, 25.2], fa: "دبی" },
+    doha: { ll: [51.53, 25.29], fa: "دوحه" },
+    riyadh: { ll: [46.72, 24.69], fa: "ریاض" },
   };
-  const sea = [
-    ["ba", "sohar"], ["sirik", "suwaiq"], ["jask", "muscat"],
-    ["jask", "sohar"], ["ba", "dubai"], ["ba", "doha"],
-  ];
+  Object.values(pts).forEach((p) => ([p.x, p.y] = P(p.ll[0], p.ll[1])));
+
   const curve = (a, b, bend) => {
-    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-    const dx = b.x - a.x, dy = b.y - a.y;
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y;
     return `M${a.x},${a.y} Q${mx - dy * bend},${my + dx * bend} ${b.x},${b.y}`;
   };
-  const labelPos = {
-    ba: [-14, -14, "end"], sirik: [14, -6, "start"], jask: [14, 4, "start"],
-    sohar: [-14, 6, "end"], suwaiq: [10, 26, "start"], muscat: [12, 26, "middle"],
-    dubai: [-12, 4, "end"], doha: [10, -14, "start"],
-  };
+  const label = (p, dx, dy, anchor, cls = "") =>
+    `<text class="${cls}" x="${p.x + dx}" y="${p.y + dy}" text-anchor="${anchor}">${p.fa}</text>`;
+  const pin = (p, cls = "") =>
+    `<g class="port ${cls}"><circle class="ring" cx="${p.x}" cy="${p.y}" r="6"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="6"/></g>`;
 
-  function build(opts = {}) {
-    const highlight = opts.highlight; // [from,to] or undefined
-    let routes = "", ships = "";
-    sea.forEach(([f, t], i) => {
-      const bend = f === "ba" && t === "doha" ? -0.12 : f === "ba" && t === "sohar" ? -0.18 : 0.18;
-      const d = curve(ports[f], ports[t], bend);
-      const on = !highlight || (highlight[0] === f && highlight[1] === t);
-      routes += `<path id="r${i}" class="route ${on ? "" : "dim"}" d="${d}"/>`;
-      if (on) ships += `<circle r="6" class="ship"><animateMotion dur="${5 + i}s" repeatCount="indefinite" rotate="auto"><mpath href="#r${i}"/></animateMotion></circle>`;
-    });
-    if (!highlight) routes += `<path class="route land-route" d="M573,364 Q500,330 430,273"/>`;
-    let pins = "";
-    Object.entries(ports).forEach(([k, p]) => {
-      const [dx, dy, anchor] = labelPos[k];
-      pins += `<g class="port"><circle class="ring" cx="${p.x}" cy="${p.y}" r="5"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="5"/><text x="${p.x + dx}" y="${p.y + dy}" text-anchor="${anchor}">${p.fa}</text></g>`;
-    });
-    return `<svg viewBox="0 0 900 560" role="img" aria-label="نقشه مسیرهای حمل بار از بنادر ایران به عمان، امارات و قطر">
-      <path class="land ir" d="M0,0 H900 V272 L800,262 L700,250 L677,236 L650,200 L610,148 L585,110 L555,84 L527,82 L480,110 L420,140 L350,150 L250,120 L150,80 L60,40 L0,30 Z"/>
-      <path class="land" d="M0,180 L40,186 L62,240 L58,300 L20,322 L0,318 Z"/>
-      <path class="land" d="M0,560 L0,338 L90,352 L200,382 L340,356 L430,273 L495,220 L520,176 L530,160 L546,192 L540,250 L534,288 L560,340 L573,364 L644,415 L700,430 L757,438 L820,470 L880,545 L900,560 Z"/>
-      <text class="country" x="700" y="70">IRAN · ایران</text>
-      <text class="country" x="640" y="520">OMAN · عمان</text>
-      <text class="country" x="230" y="460">UAE · امارات</text>
-      <text class="sea" x="250" y="230">خلیج فارس</text>
-      <text class="sea" x="720" y="345">دریای عمان</text>
-      ${routes}${ships}${pins}
-    </svg>`;
+  const base = (extra, vb = "0 0 900 875") => `<svg viewBox="${vb}" role="img" aria-label="نقشه مسیرهای حمل کالا از ایران به کشورهای حوزه خلیج فارس">
+    <path class="land" d="${poly(ARABIA)}"/>
+    <path class="land ir" d="${poly(IRAN)}"/>
+    <text class="country" x="${vb === "0 0 900 875" ? 470 : 470}" y="${vb === "0 0 900 875" ? 300 : 540}">ایران</text>
+    <text class="country" x="180" y="820">عربستان</text>
+    <text class="sea" x="330" y="610">خلیج فارس</text>
+    <text class="sea" x="760" y="770">دریای عمان</text>
+    ${extra}</svg>`;
+
+  // mode 1: operating routes. land: inland cities -> Jask, sea: Jask -> Suwaiq / Sultan Qaboos
+  function routes(opts = {}) {
+    const only = opts.only; // e.g. "shiraz" to highlight one origin
+    let r = "", s = "", i = 0;
+    const add = (a, b, bend, cls, dur) => {
+      const id = "rt" + Math.random().toString(36).slice(2, 7);
+      r += `<path id="${id}" class="route ${cls}" d="${curve(pts[a], pts[b], bend)}"/>`;
+      if (!cls.includes("dim")) s += `<circle r="7" class="ship"><animateMotion dur="${dur}s" begin="${(i++ % 5) * 0.7}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle>`;
+    };
+    ["tehran", "mashhad", "tabriz", "isfahan", "shiraz"].forEach((c, k) =>
+      add(c, "jask", [0.12, -0.12, 0.1, 0.08, 0.1][k], "land-route" + (only && only !== c ? " dim" : "") + (c === "shiraz" ? " main" : ""), 7 + k)
+    );
+    add("jask", "suwaiq", 0.25, "", 4);
+    add("jask", "sq", 0.18, "", 4.5);
+    let lb = "";
+    ["tehran", "mashhad", "tabriz", "isfahan", "shiraz"].forEach((c) => (lb += pin(pts[c], "city") + label(pts[c], 0, -16, "middle")));
+    lb += pin(pts.jask) + label(pts.jask, 14, 5, "start", "port-l");
+    lb += pin(pts.suwaiq) + label(pts.suwaiq, -12, 22, "end", "port-l");
+    lb += pin(pts.sq) + label(pts.sq, 12, 26, "start", "port-l");
+    return base(r + s + lb);
   }
-  window.renderMap = (el, opts) => { el.innerHTML = build(opts); };
-  document.querySelectorAll("[data-map]").forEach((el) => {
-    const h = el.dataset.map ? el.dataset.map.split(",") : undefined;
-    renderMap(el, { highlight: h });
-  });
+
+  // mode 2: destination countries with pulsing pins, highlighted from service cards
+  function gulf() {
+    const dest = { om: "muscat", ae: "dubai", qa: "doha", sa: "riyadh" };
+    let g = "";
+    Object.entries(dest).forEach(([k, c]) => {
+      const p = pts[c];
+      g += `<path class="route land-route dest-line" data-c="${k}" d="${curve(pts.jask, p, 0.15)}"/>`;
+      g += `<g class="dest-pin" data-c="${k}">${pin(p)}${label(p, 0, -18, "middle")}</g>`;
+    });
+    g += pin(pts.jask, "origin") + label(pts.jask, 14, 5, "start", "port-l");
+    return base(g, "120 480 700 395");
+  }
+
+  window.renderMap = (el, mode, opts) => (el.innerHTML = mode === "gulf" ? gulf() : routes(opts));
+  document.querySelectorAll("[data-map]").forEach((el) =>
+    renderMap(el, el.dataset.map === "gulf" ? "gulf" : "routes", { only: el.dataset.only })
+  );
 })();
