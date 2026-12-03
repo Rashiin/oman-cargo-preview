@@ -5,18 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ارسال بار | شاهدی کارگو</title>
 <meta name="description" content="خدمات ارسال کالا به کشورهای حوزه خلیج فارس.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=3">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a href="index.html" class="brand" aria-label="Shahedi Cargo">
-      <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="11" fill="#F2A93B"/><path d="M11 22h18l-3 6H14z" fill="#041A33"/><path d="M15 21v-6h10v6M18 15v-3h4v3" stroke="#041A33" stroke-width="2"/><path d="M8 31c4 2 8 2 12 0s8-2 12 0" stroke="#041A33" stroke-width="2" stroke-linecap="round"/></svg>
-      <span>SHAHEDI<small>CARGO</small></span>
-    </a>
+    <a href="index.html" class="brand" aria-label="Shahedi Cargo"><img src="assets/logo-orange.png?v=6" alt="شاهدی کارگو" width="128" height="42"></a>
     <nav class="nav">
       <a href="index.html#services">خدمات</a>
       <a href="index.html#about">درباره ما</a>
@@ -55,11 +53,7 @@
       <p>[فهرست مدارک پس از تأیید شما تکمیل می‌شود.]</p>
     </div>
     <div>
-      <div class="expert">
-        <div class="av">ک</div>
-        <div style="flex:1"><small style="opacity:.6">کارشناس اختصاصی</small><b style="display:block" id="c-expert">کارشناس ارسال به عمان</b><small style="opacity:.6">پاسخگویی در ساعات اداری</small></div>
-        <a class="btn btn-wa" href="#">واتساپ</a>
-      </div>
+      <div id="c-experts" style="display:grid;gap:12px"></div>
       <div class="calc-card" style="margin-top:16px">
         <h3 style="color:var(--navy-deep)">استعلام قیمت</h3>
         <p class="lead" style="margin:6px 0 14px">برای دریافت قیمت، فرم استعلام را تکمیل نمایید.</p>
@@ -75,41 +69,43 @@
       <div><h4>شاهدی کارگو</h4><p>ارائه‌دهنده خدمات حمل‌ونقل بین‌المللی کالا از ایران به عمان، امارات متحده عربی، قطر و عربستان سعودی.</p></div>
       <div><h4>خدمات</h4><ul><li><a href="country.html?c=om">ارسال بار به عمان</a></li><li><a href="country.html?c=ae">ارسال بار به امارات</a></li><li><a href="country.html?c=qa">ارسال بار به قطر</a></li><li><a href="country.html?c=sa">ارسال بار به عربستان</a></li></ul></div>
       <div><h4>دسترسی سریع</h4><ul><li><a href="track.html">رهگیری محموله</a></li><li><a href="index.html#inquiry">استعلام قیمت</a></li><li><a href="route.html">مسیرهای حمل</a></li><li><a href="index.html#faq">سوالات متداول</a></li></ul></div>
-      <div><h4>ارتباط با ما</h4><ul><li>دفتر ایران: [نشانی]</li><li>انبار مسقط: [نشانی]</li><li>تلفن و واتساپ: [شماره]</li></ul></div>
+      <div><h4>ارتباط با ما</h4><ul><li>دفتر ایران: [نشانی]</li><li>انبار مسقط: [نشانی]</li><li>عمان: <a dir="ltr" href="https://wa.me/96897340020">+968 9734 0020</a></li><li>ایران: <a dir="ltr" href="https://wa.me/989174912584">+98 917 491 2584</a></li><li>قطر، امارات و عربستان: <a dir="ltr" href="https://wa.me/989129172089">+98 912 917 2089</a></li></ul></div>
     </div>
     <div class="copy">© ۱۴۰۵ شاهدی کارگو. کلیه حقوق محفوظ است.</div>
   </div>
 </footer>
 
 <div class="demo-note">پیش‌نمایش طراحی · متن‌ها پیش‌نویس هستند</div>
-<script src="assets/flags.js?v=3"></script>
-<script src="assets/map.js?v=3"></script>
-<script src="assets/app.js?v=3"></script>
+<script src="assets/flags.js?v=6"></script>
+<script src="assets/map.js?v=6"></script>
+<script src="assets/app.js?v=6"></script>
 <script>
 (function(){
+  const OM = [{n:"آقای عمرانی",p:"96897340020",s:"واتساپ عمان"},{n:"خانم امیری",p:"989174912584",s:"واتساپ ایران"}];
+  const SH = [{n:"آقای شاهدی",p:"989129172089",s:"قطر، امارات و عربستان"}];
   const D = {
-    om:{t:"ارسال بار به عمان",l:"ارسال خرده‌بار، بار کانتینری و فله از شهرهای ایران به سلطنت عمان، از طریق بندر جاسک به بندر سویق و بندر سلطان قابوس.",
-        f:[["زمان تقریبی حمل","۲ تا ۳ هفته"],["بارگیری","هفتگی"],["بندرهای مقصد","سویق، سلطان قابوس"],["تحویل","انبار مسقط"]],
-        ty:["خرده‌بار","بار کانتینری","بار فله","مواد غذایی بسته‌بندی‌شده","کتاب و محصولات فرهنگی"]},
-    ae:{t:"ارسال بار به امارات",l:"ارسال کالا به امارات متحده عربی و حمل زمینی از عمان به امارات، با اعلام قیمت روز توسط کارشناس.",
-        f:[["قیمت","استعلام روز"],["روش حمل","دریایی و زمینی"],["مبدأ زمینی","عمان"],["رهگیری","آنلاین"]],
-        ty:["بار کانتینری","بار فله","ارسال زمینی از عمان"]},
+    om:{t:"ارسال بار به عمان",l:"ارسال خرده‌بار و بار کانتینری از شهرهای ایران به کشور عمان، با تحویل سریع در مسقط.",
+        f:[["مسیر دریایی","جاسک ← سویق / سلطان قابوس"],["حرکت کشتی","روزانه"],["خرده‌بار","انبار تهران و شیراز"],["تحویل","مسقط"]],
+        ty:["خرده‌بار","بار کانتینری","بار فله","مواد غذایی بسته‌بندی‌شده","کتاب و محصولات فرهنگی"], e:OM},
     qa:{t:"ارسال بار به قطر",l:"ارسال بار کانتینری و فله به قطر، با هماهنگی کامل مراحل حمل و ترخیص.",
-        f:[["قیمت","استعلام روز"],["نوع محموله","کانتینری و فله"],["ترخیص","هماهنگی کامل"],["رهگیری","آنلاین"]],
-        ty:["بار کانتینری","بار فله"]},
-    sa:{t:"ارسال بار به عربستان",l:"ارسال کالا به عربستان سعودی، با بررسی شرایط و اعلام قیمت توسط کارشناس مربوط.",
-        f:[["قیمت","استعلام روز"],["شرایط","بررسی توسط کارشناس"],["مشاوره","رایگان"],["رهگیری","آنلاین"]],
-        ty:["[پس از دریافت توضیحات شما تکمیل می‌شود]"]},
+        f:[["مسیر دریایی","بندر دیر ← بندر الرویس"],["نوع محموله","کانتینری و فله"],["قیمت","استعلام روز"],["رهگیری","آنلاین"]],
+        ty:["بار کانتینری","بار فله"], e:SH},
+    ae:{t:"ارسال بار به امارات",l:"ارسال کالا به امارات متحده عربی به‌صورت مستقیم یا از مسیر عمان، با اعلام قیمت روز.",
+        f:[["مسیر","مستقیم یا از طریق عمان"],["قیمت","استعلام روز"],["هماهنگی","حمل و ترخیص"],["رهگیری","آنلاین"]],
+        ty:["بار کانتینری","بار فله"], e:SH},
+    sa:{t:"ارسال بار به عربستان",l:"ارسال کالا به عربستان سعودی به‌صورت ترانزیت از طریق عمان.",
+        f:[["مسیر","ترانزیت از طریق عمان"],["قیمت","استعلام از کارشناس"],["اسناد","بررسی پیش از ارسال"],["رهگیری","آنلاین"]],
+        ty:null, e:SH},
   };
   const c = new URLSearchParams(location.search).get("c") || "om", d = D[c] || D.om;
-  const names = {om:"عمان",ae:"امارات",qa:"قطر",sa:"عربستان"};
   document.title = d.t + " | شاهدی کارگو";
   document.getElementById("c-flag").innerHTML = FLAGS[c] || FLAGS.om;
   document.getElementById("c-title").textContent = d.t;
   document.getElementById("c-lead").textContent = d.l;
-  document.getElementById("c-expert").textContent = "کارشناس ارسال به " + names[c];
   document.getElementById("c-facts").innerHTML = d.f.map(x=>`<div class="fact"><small>${x[0]}</small><b>${x[1]}</b></div>`).join("");
-  document.getElementById("c-types").innerHTML = d.ty.map(x=>`<li>${x}</li>`).join("");
+  const ty = document.getElementById("c-types");
+  if (d.ty) ty.innerHTML = d.ty.map(x=>`<li>${x}</li>`).join(""); else { ty.previousElementSibling.remove(); ty.remove(); }
+  document.getElementById("c-experts").innerHTML = d.e.map(x=>`<div class="expert"><div class="av">${x.n.split(" ")[1][0]}</div><div style="flex:1"><small style="opacity:.6">کارشناس ${x.s}</small><b style="display:block">${x.n}</b><small style="opacity:.6;direction:ltr;display:inline-block">+${x.p}</small></div><a class="btn btn-wa" href="https://wa.me/${x.p}">واتساپ</a></div>`).join("");
 })();
 </script>
 </body>

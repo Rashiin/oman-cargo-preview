@@ -16,6 +16,8 @@
     suwaiq: { ll: [57.44, 23.85], fa: "بندر سویق", port: 1 },
     sq: { ll: [58.57, 23.62], fa: "بندر سلطان قابوس", port: 1 },
     muscat: { ll: [58.4, 23.59], fa: "مسقط" },
+    dayyer: { ll: [51.94, 27.84], fa: "بندر دیر", port: 1 },
+    ruwais: { ll: [51.21, 26.14], fa: "بندر الرویس", port: 1 },
     dubai: { ll: [55.3, 25.2], fa: "دبی" },
     doha: { ll: [51.53, 25.29], fa: "دوحه" },
     riyadh: { ll: [46.72, 24.69], fa: "ریاض" },
@@ -36,7 +38,8 @@
     <path class="land ir" d="${poly(IRAN)}"/>
     <text class="country" x="${vb === "0 0 900 875" ? 470 : 470}" y="${vb === "0 0 900 875" ? 300 : 540}">ایران</text>
     <text class="country" x="180" y="820">عربستان</text>
-    <text class="sea" x="330" y="610">خلیج فارس</text>
+    <text class="sea" x="250" y="640">خلیج فارس</text>
+    <text class="country sm" x="368" y="735">قطر</text>
     <text class="sea" x="760" y="770">دریای عمان</text>
     ${extra}</svg>`;
 
@@ -54,11 +57,14 @@
     );
     add("jask", "suwaiq", 0.25, "", 4);
     add("jask", "sq", 0.18, "", 4.5);
+    add("dayyer", "ruwais", -0.25, "qatar", 3.5);
     let lb = "";
     ["tehran", "mashhad", "tabriz", "isfahan", "shiraz"].forEach((c) => (lb += pin(pts[c], "city") + label(pts[c], 0, -16, "middle")));
     lb += pin(pts.jask) + label(pts.jask, 14, 5, "start", "port-l");
     lb += pin(pts.suwaiq) + label(pts.suwaiq, -12, 22, "end", "port-l");
     lb += pin(pts.sq) + label(pts.sq, 12, 26, "start", "port-l");
+    lb += pin(pts.dayyer) + label(pts.dayyer, 12, -10, "start", "port-l");
+    lb += pin(pts.ruwais) + label(pts.ruwais, -12, 4, "end", "port-l");
     return base(r + s + lb);
   }
 

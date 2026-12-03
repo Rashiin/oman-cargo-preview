@@ -409,3 +409,92 @@ details p{margin-top:8px;color:var(--muted)}
   .fc.f3{top:150px;bottom:auto;right:auto;left:30px;display:none}
 }
 @media (min-width:1021px){.fc.f1{top:-70px}}
+
+/* ===== v4: real logo, brand orange ===== */
+:root{--sand:#F5841F;--sand-2:#FFA552;--sand-soft:#FFEBD9}
+.brand img{height:42px;width:auto}
+@media (max-width:760px){.brand img{height:34px}}
+.map text.country.sm{font-size:17px;fill:rgba(255,255,255,.22)}
+.map .route.qatar{stroke:#C9A0FF;filter:drop-shadow(0 0 6px rgba(201,160,255,.8))}
+.map-legend i.q{border-color:#C9A0FF}
+
+/* route tickets (services) */
+.passes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
+.pass{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:26px;padding:24px 22px 0;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .4s}
+.pass::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--cyan),var(--sand))}
+.pass:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:var(--shadow);border-color:rgba(245,132,31,.4)}
+.pass-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.pass-tag{font-size:.72rem;font-weight:800;color:var(--sea);background:#E8F2FA;padding:4px 10px;border-radius:999px}
+.pass h3{font-size:1.15rem;font-weight:900;color:var(--navy-deep)}
+.pass p{font-size:.88rem;color:var(--muted);margin-top:6px;flex:1}
+.pass-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:20px 0 18px;font-size:.82rem}
+.pass-route small{display:block;color:var(--muted);font-size:.68rem}
+.pass-route b{color:var(--navy-deep);font-size:.84rem}
+.pass-route>div:last-child{text-align:left}
+.pass-line{position:relative;height:2px;background:repeating-linear-gradient(90deg,var(--sand) 0 6px,transparent 6px 11px)}
+.pass-line i{position:absolute;top:50%;right:0;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--navy-deep);box-shadow:0 0 0 4px rgba(245,132,31,.2);animation:sail 3.2s ease-in-out infinite}
+.pass-line i::after{content:"";position:absolute;inset:6px;border-radius:2px;background:var(--sand);clip-path:polygon(0 40%,100% 40%,80% 100%,20% 100%)}
+.pass:nth-child(2) .pass-line i{animation-delay:-.8s}.pass:nth-child(3) .pass-line i{animation-delay:-1.6s}.pass:nth-child(4) .pass-line i{animation-delay:-2.4s}
+@keyframes sail{0%{right:0}50%{right:calc(100% - 22px)}100%{right:0}}
+.pass-line.via em{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-style:normal;font-size:.68rem;font-weight:800;color:var(--sand);background:#fff;padding:0 6px}
+.pass-line.via::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--sand)}
+.pass-foot{position:relative;display:flex;justify-content:space-between;align-items:center;margin:0 -22px;padding:16px 22px;border-top:2px dashed var(--line);font-size:.8rem;font-weight:700;color:var(--sea)}
+.pass-foot::before,.pass-foot::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--foam)}
+.pass-foot::before{right:-11px}.pass-foot::after{left:-11px}
+.pass-foot .ar{width:34px;height:34px;border-radius:50%;background:var(--foam);display:grid;place-items:center;color:var(--navy-deep);transition:.3s}
+.pass:hover .pass-foot .ar{background:var(--sand);color:#fff;transform:translateX(-4px)}
+
+/* waving flags: slices of the flag move on a sine */
+.wave-flag{display:flex;width:64px;height:42px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.22))}
+.wave-flag span{flex:1;height:100%;background-size:64px 42px;animation:wave 2.4s ease-in-out infinite}
+.wave-flag span:first-child{border-radius:5px 0 0 5px}.wave-flag span:last-child{border-radius:0 5px 5px 0}
+@keyframes wave{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+.pass:hover .wave-flag span{animation-duration:1.2s}
+
+/* clients logo strip */
+.logos{overflow:hidden;margin-top:40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.logos-track{display:flex;gap:16px;width:max-content;animation:mq 40s linear infinite}
+.logos-track span{width:170px;height:84px;border-radius:18px;background:#fff;border:1px dashed #c9d4df;display:grid;place-items:center;color:#9fb0c0;font-size:.85rem;font-weight:700}
+
+/* cooperation */
+.coop.six{grid-template-columns:repeat(3,1fr)}
+.coop.six .card{padding:24px}
+.pledge{margin-top:30px;border-radius:24px;padding:26px;background:linear-gradient(135deg,rgba(245,132,31,.16),rgba(79,195,247,.1));border:1px solid var(--glass-line)}
+.pledge p{opacity:.7;font-size:.9rem}
+.pledge div{display:flex;gap:28px;flex-wrap:wrap;margin:8px 0 10px}
+.pledge b{font-size:clamp(1.2rem,2.2vw,1.7rem);font-weight:900;color:var(--sand-2)}
+.pledge small{opacity:.65}
+
+/* export goods */
+.goods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.good{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;transition:.3s}
+.good b{color:var(--navy-deep)}
+.good span{font-size:.8rem;color:var(--sea);font-weight:700;white-space:nowrap}
+.good:hover{border-color:var(--sand);transform:translateY(-3px);box-shadow:var(--shadow)}
+
+/* form money field */
+.money{display:flex;gap:8px}.money input{flex:1;min-width:0}.money select{width:120px}
+
+/* hero legend */
+.hero-legend{position:absolute;bottom:30px;left:4%;z-index:1}
+
+@media (max-width:1020px){
+  .passes{grid-template-columns:1fr 1fr}
+  .coop.six,.goods{grid-template-columns:1fr 1fr}
+  .hero-legend{display:none}
+}
+@media (max-width:760px){
+  .passes,.goods,.coop.six{grid-template-columns:1fr}
+  /* mobile: show the route map under the hero text instead of hiding it */
+  .hero{flex-direction:column;align-items:stretch;min-height:0}
+  .hero-in{padding:108px 0 0}
+  .hero-bg{position:relative;inset:auto;z-index:0;padding:10px 0 34px}
+  .hero-bg::before,.hero-bg::after{position:absolute}
+  .hero-map{position:relative;top:auto;bottom:auto;left:auto;transform:none;width:100%;opacity:1}
+  .hero-map svg{-webkit-mask-image:none;mask-image:none}
+  .hero .hero-bg{order:2}
+  .floats .fc.f2,.floats .fc.f3{display:none}
+  .floats{margin-top:20px}
+}
+.wave-flag{direction:ltr}
+@media (min-width:1021px){.fc.f2{display:none}}
