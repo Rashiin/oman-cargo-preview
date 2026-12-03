@@ -12,6 +12,12 @@
     tabriz: { ll: [46.29, 38.08], fa: "تبریز" },
     isfahan: { ll: [51.67, 32.65], fa: "اصفهان" },
     shiraz: { ll: [52.53, 29.59], fa: "شیراز" },
+    ahvaz: { ll: [48.67, 31.32], fa: "اهواز" },
+    lorestan: { ll: [48.36, 33.49], fa: "لرستان" },
+    yazd: { ll: [54.36, 31.9], fa: "یزد" },
+    kerman: { ll: [57.08, 30.28], fa: "کرمان" },
+    arak: { ll: [49.69, 34.09], fa: "اراک" },
+    qom: { ll: [50.88, 34.64], fa: "قم" },
     jask: { ll: [57.77, 25.64], fa: "بندر جاسک", port: 1 },
     suwaiq: { ll: [57.44, 23.85], fa: "بندر سویق", port: 1 },
     sq: { ll: [58.57, 23.62], fa: "بندر سلطان قابوس", port: 1 },
@@ -52,14 +58,17 @@
       r += `<path id="${id}" class="route ${cls}" d="${curve(pts[a], pts[b], bend)}"/>`;
       if (!cls.includes("dim")) s += `<circle r="7" class="ship"><animateMotion dur="${dur}s" begin="${(i++ % 5) * 0.7}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle>`;
     };
-    ["tehran", "mashhad", "tabriz", "isfahan", "shiraz"].forEach((c, k) =>
-      add(c, "jask", [0.12, -0.12, 0.1, 0.08, 0.1][k], "land-route" + (only && only !== c ? " dim" : "") + (c === "shiraz" ? " main" : ""), 7 + k)
+    const CITIES = ["tehran", "mashhad", "tabriz", "isfahan", "shiraz", "ahvaz", "lorestan", "yazd", "kerman", "arak", "qom"];
+    const BEND = [0.12, -0.12, 0.1, 0.08, 0.1, 0.14, 0.12, 0.04, -0.06, 0.1, 0.11];
+    CITIES.forEach((c, k) =>
+      add(c, "jask", BEND[k], "land-route" + (only && only !== c ? " dim" : "") + (c === "shiraz" ? " main" : ""), 7 + (k % 6))
     );
     add("jask", "suwaiq", 0.25, "", 4);
     add("jask", "sq", 0.18, "", 4.5);
     add("dayyer", "ruwais", -0.25, "qatar", 3.5);
     let lb = "";
-    ["tehran", "mashhad", "tabriz", "isfahan", "shiraz"].forEach((c) => (lb += pin(pts[c], "city") + label(pts[c], 0, -16, "middle")));
+    const LBL = { qom: [14, 5, "start"], arak: [-12, 5, "end"], tehran: [0, -16, "middle"] };
+    CITIES.forEach((c) => { const l = LBL[c] || [0, -16, "middle"]; lb += pin(pts[c], "city") + label(pts[c], l[0], l[1], l[2], "city-l"); });
     lb += pin(pts.jask) + label(pts.jask, 14, 5, "start", "port-l");
     lb += pin(pts.suwaiq) + label(pts.suwaiq, -12, 22, "end", "port-l");
     lb += pin(pts.sq) + label(pts.sq, 12, 26, "start", "port-l");
