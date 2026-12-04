@@ -604,3 +604,8 @@ details p{margin-top:8px;color:var(--muted)}
 .st.new{background:var(--sand-soft);color:#b45309}.st.call{background:#E5F1FA;color:var(--sea)}.st.won{background:#E6F6EF;color:var(--ok)}.st.lost{background:#f1f3f5;color:#7a8794}
 @media (max-width:760px){.adm-stats{grid-template-columns:1fr 1fr}}
 @media (min-width:1021px){.hero-map{width:min(40vw,640px);top:58%}}
+/* warehouses on the map */
+.map .wh rect{fill:var(--sand-2)}
+.map .wh path{fill:none;stroke:var(--sand-2);stroke-width:2;stroke-linejoin:round}
+.map text.wh-l{font-size:13px;fill:var(--sand-2)}
+.map-legend i.w{display:inline-block;width:11px;height:9px;border:0;background:var(--sand-2);border-radius:2px;margin-left:6px}

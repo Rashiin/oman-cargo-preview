@@ -25,6 +25,10 @@
     sq: { ll: [58.57, 23.62], fa: "بندر سلطان قابوس", port: 1 },
     muscat: { ll: [58.4, 23.59], fa: "مسقط" },
     dayyer: { ll: [51.94, 27.84], fa: "بندر دیر", port: 1 },
+    sirik: { ll: [57.1, 26.52], fa: "بندر سیریک", port: 1 },
+    bandarabbas: { ll: [56.27, 27.18], fa: "بندرعباس", port: 1 },
+    sohar: { ll: [56.73, 24.36], fa: "بندر صحار", port: 1 },
+    shinas: { ll: [56.47, 24.74], fa: "بندر شناص", port: 1 },
     ruwais: { ll: [51.21, 26.14], fa: "بندر الرویس", port: 1 },
     dubai: { ll: [55.3, 25.2], fa: "دبی" },
     doha: { ll: [51.53, 25.29], fa: "دوحه" },
@@ -69,15 +73,32 @@
     CITIES.forEach((c, k) =>
       add(c, "jask", BEND[k], "land-route" + (only && only !== c ? " dim" : "") + (c === "shiraz" ? " main" : ""), 7 + (k % 6))
     );
+    // the 8 active sea routes (Lengeh to Jebel Ali is suspended and left off)
     add("jask", "suwaiq", 0.25, "", 4);
     add("jask", "sq", 0.18, "", 4.5);
+    add("jask", "shinas", 0.2, "", 4.2);
+    add("sirik", "suwaiq", 0.12, "", 4.8);
+    add("sirik", "sq", 0.2, "", 5.2);
+    add("sirik", "shinas", -0.1, "", 4.4);
+    add("bandarabbas", "sohar", -0.18, "", 5);
     add("dayyer", "ruwais", -0.25, "qatar", 3.5);
     let lb = "";
     const LBL = { qom: [14, 5, "start"], arak: [-12, 5, "end"], tehran: [0, -16, "middle"] };
     CITIES.forEach((c) => { const l = LBL[c] || [0, -16, "middle"]; lb += pin(pts[c], "city") + label(pts[c], l[0], l[1], l[2], "city-l"); });
-    lb += pin(pts.jask) + label(pts.jask, 14, 5, "start", "port-l");
-    lb += pin(pts.suwaiq) + label(pts.suwaiq, -12, 22, "end", "port-l");
-    lb += pin(pts.sq) + label(pts.sq, 12, 26, "start", "port-l");
+    lb += pin(pts.jask) + label(pts.jask, 14, 8, "start", "port-l");
+    lb += pin(pts.sirik) + label(pts.sirik, 14, 4, "start", "port-l");
+    lb += pin(pts.bandarabbas) + label(pts.bandarabbas, -12, -8, "end", "port-l");
+    lb += pin(pts.sohar) + label(pts.sohar, -12, 26, "end", "port-l");
+    lb += pin(pts.shinas) + label(pts.shinas, -12, 12, "end", "port-l");
+    lb += pin(pts.suwaiq) + label(pts.suwaiq, -6, 26, "end", "port-l");
+    lb += pin(pts.sq) + label(pts.sq, 14, 22, "start", "port-l");
+    // small-cargo warehouses: Tehran, Shiraz (own), Muscat (own), Dubai, Doha
+    [["tehran", 1], ["shiraz", 1], ["muscat", 0], ["dubai", 0], ["doha", 0]].forEach(([c, inIran]) => {
+      const p = pts[c];
+      lb += `<g class="wh"><rect x="${p.x - 7}" y="${p.y + (inIran ? 9 : -7)}" width="14" height="11" rx="2"/><path d="M${p.x - 7},${p.y + (inIran ? 9 : -7)} l7,-5 l7,5" /></g>`;
+      const WL = { muscat: [0, -14, "middle"], dubai: [-14, -1, "end"], doha: [0, 22, "middle"] };
+      if (!inIran) { const w = WL[c]; lb += label(p, w[0], w[1], w[2], "wh-l"); }
+    });
     lb += pin(pts.dayyer) + label(pts.dayyer, 12, -10, "start", "port-l");
     lb += pin(pts.ruwais) + label(pts.ruwais, -12, 4, "end", "port-l");
     return base(r + s + lb);
