@@ -30,7 +30,7 @@
       e.preventDefault();
       const dest = inq.querySelector('input[name="dest"]:checked').value;
       const msg = inq.querySelector(".ok-msg");
-      msg.textContent = `درخواست استعلام شما ثبت شد. کارشناس ارسال به ${dest} به‌زودی با شما تماس خواهد گرفت.`;
+      msg.textContent = `درخواست استعلام ارسال به ${dest} ثبت شد. کارشناسان شاهدی به‌زودی با شما تماس خواهند گرفت.`;
       msg.classList.add("show");
     });
   }
