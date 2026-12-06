@@ -609,3 +609,22 @@ details p{margin-top:8px;color:var(--muted)}
 .map .wh path{fill:none;stroke:var(--sand-2);stroke-width:2;stroke-linejoin:round}
 .map text.wh-l{font-size:13px;fill:var(--sand-2)}
 .map-legend i.w{display:inline-block;width:11px;height:9px;border:0;background:var(--sand-2);border-radius:2px;margin-left:6px}
+
+/* ===== v7: real flags (4:3) ===== */
+.wave-flag{width:64px;height:48px}
+.wave-flag span{background-size:64px 48px}
+.country-flag{width:72px;height:54px}
+/* services list */
+.svcs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.svc{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 24px;transition:.35s;overflow:hidden}
+.svc::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--sand));transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.svc:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.svc:hover::after{transform:scaleX(1)}
+.svc-n{position:absolute;top:18px;left:20px;font-size:1.6rem;font-weight:900;color:var(--line)}
+.svc .ic{width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,#E7F1FA,#D3E6F6);color:var(--navy);display:grid;place-items:center;margin-bottom:16px;transition:.35s}
+.svc:hover .ic{background:var(--navy-deep);color:var(--sand-2);transform:rotate(-6deg)}
+.svc .ic svg{width:25px;height:25px}
+.svc h3{color:var(--navy-deep);font-weight:900;font-size:1.1rem}
+.svc p{color:var(--muted);font-size:.95rem;margin-top:6px}
+@media (max-width:1020px){.svcs{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.svcs{grid-template-columns:1fr}}
