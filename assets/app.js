@@ -61,6 +61,21 @@
     });
   }
 
+  // departures ticker: upcoming containers from the system; the daily ship line always stays
+  const tick = document.querySelector(".ticker .track");
+  if (tick && LIVE) {
+    fetch("/api/departures").then((r) => r.json()).then((j) => {
+      if (!j.ok || !j.items.length) return;
+      const fd = (d) => new Date(d).toLocaleDateString("fa-IR", { day: "numeric", month: "long", timeZone: "Asia/Tehran" });
+      const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const items = j.items.map((x) => `<div class="dep"><b>${esc(x.route)}</b><i>${esc(x.kind)}</i><small>حرکت: ${fd(x.date)}</small></div>`);
+      items.push('<div class="dep"><b>از هر جای ایران ← جاسک ← سویق</b><i>کانتینری</i><small>حرکت کشتی: هر روز</small></div>');
+      let html = items.join("");
+      while (html.length < 1500) html += items.join(""); // long enough for a seamless loop
+      tick.innerHTML = html + html;
+    }).catch(() => {});
+  }
+
   // tracking page: real data from /api/track
   const tCard = document.getElementById("t-card");
   const tCode = new URLSearchParams(location.search).get("code");
