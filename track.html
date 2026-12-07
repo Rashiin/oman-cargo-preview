@@ -8,13 +8,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=15">
 </head>
 <body id="top">
 
 <header class="top">
   <div class="wrap">
-    <a href="index.html" class="brand" aria-label="Shahedi Cargo"><img src="assets/logo-orange.png?v=14" alt="شاهدی کارگو" width="128" height="42"></a>
+    <a href="index.html" class="brand" aria-label="Shahedi Cargo"><img src="assets/logo-orange.png?v=15" alt="شاهدی کارگو" width="128" height="42"></a>
     <nav class="nav">
       <a href="index.html#top" class="home-link">صفحه اصلی</a>
       <a href="index.html#services">خدمات</a>
@@ -42,23 +42,24 @@
 </section>
 
 <section class="wrap track-wrap">
-  <div class="t-card">
+  <div class="err-box" id="t-err" hidden></div>
+  <div class="t-card" id="t-card">
     <div class="t-head">
       <div><small style="color:var(--muted)">کد رهگیری</small><div class="code" id="t-code">SH-1405-0231</div></div>
-      <span class="status-pill sea"><i class="live" style="background:var(--sea)"></i>در حال حمل دریایی</span>
+      <span class="status-pill sea" id="t-status"><i class="live" style="background:var(--sea)"></i><span>در حال حمل دریایی</span></span>
     </div>
     <div class="t-meta">
-      <div><small>مسیر</small><b>شیراز ← جاسک ← سویق</b></div>
-      <div><small>شماره کانتینر</small><b dir="ltr">CNT-1405-07</b></div>
-      <div><small>تعداد بسته</small><b>۱۲ بسته</b></div>
-      <div><small>زمان تقریبی تحویل</small><b>۲۲ تا ۲۵ آذر</b></div>
+      <div><small>مسیر</small><b id="t-route">شیراز ← جاسک ← سویق</b></div>
+      <div><small>شماره کانتینر</small><b dir="ltr" id="t-container">CNT-1405-07</b></div>
+      <div><small>تعداد بسته</small><b id="t-packages">۱۲ بسته</b></div>
+      <div><small>زمان تقریبی تحویل</small><b id="t-eta">۲۲ تا ۲۵ آذر</b></div>
     </div>
     <div>
       <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)"><span>انبار شیراز</span><span>انبار مسقط</span></div>
-      <div class="progress"><i></i></div>
+      <div class="progress"><i id="t-prog"></i></div>
     </div>
     <div class="t-grid">
-      <ol class="timeline">
+      <ol class="timeline" id="t-steps">
         <li class="done"><span class="d">✓</span><b>ثبت درخواست و صدور فاکتور</b><span>۲ آذر ۱۴۰۵</span></li>
         <li class="done"><span class="d">✓</span><b>تحویل کالا به انبار شیراز</b><span>۳ آذر ۱۴۰۵ · ۱۲ بسته</span></li>
         <li class="done"><span class="d">✓</span><b>بارگیری و پلمپ کانتینر</b><span>۸ آذر ۱۴۰۵</span></li>
@@ -101,9 +102,9 @@
 </footer>
 
 <div class="demo-note">پیش‌نمایش طراحی · متن‌ها پیش‌نویس هستند</div>
-<script src="assets/flags.js?v=14"></script>
-<script src="assets/map.js?v=14"></script>
-<script src="assets/app.js?v=14"></script>
+<script src="assets/flags.js?v=15"></script>
+<script src="assets/map.js?v=15"></script>
+<script src="assets/app.js?v=15"></script>
 
 </body>
 </html>

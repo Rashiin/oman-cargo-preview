@@ -628,3 +628,4 @@ details p{margin-top:8px;color:var(--muted)}
 .svc p{color:var(--muted);font-size:.95rem;margin-top:6px}
 @media (max-width:1020px){.svcs{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.svcs{grid-template-columns:1fr}}
+.err-box{background:#fde8e8;color:#9b1c1c;border-radius:20px;padding:22px;font-weight:700;margin-bottom:16px;box-shadow:var(--shadow)}
