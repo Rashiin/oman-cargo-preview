@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /api/
 Disallow: /admin.html
 
-Sitemap: https://shahedicargo.com/sitemap.xml
+Sitemap: https://shahedi-cargo.com/sitemap.xml
